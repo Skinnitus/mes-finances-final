@@ -35,3 +35,6 @@ Pour une prochaine livraison : sauvegarder, publier tous les fichiers ensemble d
 Pour revenir en arrière avant toute migration officielle : rouvrir l'ancienne PWA, qui n'a pas été modifiée. Pour revenir à un ancien code du nouveau site, rétablir son commit, incrémenter à nouveau le nom de cache et vérifier la compatibilité de son schéma. Ne jamais supprimer les données du navigateur de l'application officielle.
 
 Aucun déploiement de production ni désinstallation de l'ancienne application avant validation explicite. Les données ne sont pas transférées automatiquement entre domaines ou navigateurs.
+
+## Correctif sw.js pour ERR_FAILED
+Dans le dépôt de TEST, remplacer uniquement sw.js par celui de cette archive mise à jour. Attendre le nouveau déploiement réussi ; rouvrir la racine du site puis actualiser. Ce correctif s'active immédiatement pour récupérer un worker bloquant ; il ne supprime aucune écriture financière. Les futures mises à jour ordinaires doivent retrouver une activation manuelle.

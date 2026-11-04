@@ -40,3 +40,10 @@ Les deux packs et l'archive imbriquée passent leur contrôle ZIP. Les archives 
 
 ## Décision
 Livraison unique du code déployable pour un environnement de test indépendant. Validation de production non prononcée : terminer le contrôle Samsung/HTTPS et le rapprochement d'une copie des données avant toute migration officielle.
+
+## Correctif de navigation après le premier déploiement Samsung
+Le site renvoie ERR_FAILED sur Chrome normal/privé et deux réseaux. Le déploiement Cloudflare est réussi. Défaut identifié dans le code livré : le cache de index.html peut conserver une réponse ayant suivi une redirection, incompatible avec certaines navigations. Cause exacte sur le site non observée directement (accès navigateur de vérification bloqué).
+
+Le worker corrigé met en cache la racine canonique et reconstruit une Response sans historique de redirection. Activation immédiate pour remplacer le worker défaillant ; aucune lecture ou suppression du localStorage. Le cache absent et le réseau coupé produisent une page explicite.
+
+Sept contrôles supplémentaires exécutés sous Node avec serveur HTTP local réel : redirection 308 index.html→racine reproduite, précache complet, activation/récupération, navigation hors ligne sans redirected, neutralisation d'une ancienne réponse redirigée, fallback explicite 503, moteur JS hors ligne. Les 15 scénarios financiers repassent. La vérification sur le domaine déployé et Samsung reste nécessaire après remplacement de sw.js.

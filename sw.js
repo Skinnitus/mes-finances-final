@@ -1,3 +1,4 @@
+// Relance du déploiement après rétablissement de l’accès GitHub
 /* Correctif de navigation Cloudflare : ne jamais rejouer une réponse
    HTML ayant suivi une redirection pour une requête de navigation. */
 const CACHE = 'mf-independent-v5-navigation-fix-20261104-2';

@@ -1,7 +1,6 @@
-// Relance du déploiement après rétablissement de l’accès GitHub
 /* Correctif de navigation Cloudflare : ne jamais rejouer une réponse
    HTML ayant suivi une redirection pour une requête de navigation. */
-const CACHE = 'mf-independent-v5-navigation-fix-20261104-2';
+const CACHE = 'mf-independent-v5-budget-dues-20261201-1';
 const BASE = self.registration.scope;
 const SHELL = new URL('./', BASE).href;
 const ASSETS = ['style.css', 'app.js', 'engine.js', 'manifest.webmanifest',
@@ -25,8 +24,7 @@ self.addEventListener('install', event => {
     const html = await fetch(SHELL, {cache: 'reload', redirect: 'follow'});
     await cache.put(SHELL, cleanResponse(html));
     await cache.addAll(ASSETS.map(file => new URL(file, BASE).href));
-    // Correctif de récupération : remplacer le worker qui bloque la navigation.
-    await self.skipWaiting();
+    // Mise à jour ordinaire : activation depuis Paramètres après installation.
   })());
 });
 

@@ -1,6 +1,6 @@
 /* Correctif de navigation Cloudflare : ne jamais rejouer une réponse
    HTML ayant suivi une redirection pour une requête de navigation. */
-const CACHE = 'mf-independent-v5-budget-dues-20261201-1';
+const CACHE = 'mf-independent-v5-month-rollover-20261231-1';
 const BASE = self.registration.scope;
 const SHELL = new URL('./', BASE).href;
 const ASSETS = ['style.css', 'app.js', 'engine.js', 'manifest.webmanifest',
